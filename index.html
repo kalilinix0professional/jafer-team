@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jafer Morhej — جعفر مرهج | Cybersecurity &amp; Web Development</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root{
+  --bg:#f5f5f0;
+  --text:#1a1a1a;
+  --text-muted:#5c5c54;
+  --primary:#1c4587;
+  --primary-text:#ffffff;
+  --accent:#b8860b;
+  --card-bg:#ffffff;
+  --card-border:rgba(28,69,135,0.14);
+  --card-shadow:0 10px 30px rgba(20,20,10,0.08);
+  --overlay:
+    radial-gradient(circle at 18% 20%, rgba(28,69,135,0.09), transparent 42%),
+    radial-gradient(circle at 82% 74%, rgba(184,134,11,0.10), transparent 46%);
+  --font-ar:'Cairo', sans-serif;
+  --font-display:'Space Grotesk', sans-serif;
+  --font-body:'Inter', sans-serif;
+  --font-mono:'JetBrains Mono', monospace;
+  --radius:14px;
+  --speed:0.3s;
+}
+[data-theme="dark"]{
+  --bg:#0a0a0a;
+  --text:#e8e8e8;
+  --text-muted:#9a9a93;
+  --primary:#d4af37;
+  --primary-text:#0a0a0a;
+  --accent:#00d4ff;
+  --card-bg:#1a1a1a;
+  --card-border:rgba(212,175,55,0.20);
+  --card-shadow:0 10px 30px rgba(0,0,0,0.35);
+  --overlay:
+    radial-gradient(circle at 18% 20%, rgba(212,175,55,0.14), transparent 42%),
+    radial-gradient(circle at 82% 74%, rgba(0,212,255,0.14), transparent 46%);
+}
+
+*,*::before,*::after{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--font-ar), var(--font-body), sans-serif;
+  transition:background-color var(--speed) ease, color var(--speed) ease;
+  overflow-x:hidden;
+}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+.en{font-family:var(--font-body);}
+.mono{font-family:var(--font-mono);}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;}
+
+#loader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  transition:opacity .5s ease, visibility .5s ease;
+}
+#loader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.loader-mark{
+  font-family:var(--font-mono);
+  font-size:15px;letter-spacing:5px;color:var(--primary);
+}
+.loader-mark::after{content:'_';animation:blink 0.9s steps(1) infinite;color:var(--accent);}
+@keyframes blink{50%{opacity:0;}}
+
+.theme-toggle{
+  position:fixed;top:20px;inset-inline-end:20px;z-index:500;
+  width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--card-border);background:var(--card-bg);
+  color:var(--text);cursor:pointer;font-size:18px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:var(--card-shadow);
+  transition:transform var(--speed) ease, background-color var(--speed) ease, border-color var(--speed) ease;
+}
+.theme-toggle:hover{transform:scale(1.08);}
+
+.wa-fab{
+  position:fixed;bottom:24px;inset-inline-end:24px;z-index:500;
+  width:56px;height:56px;border-radius:50%;
+  background:#25D366;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 22px rgba(37,211,102,0.45);
+  transition:transform var(--speed) ease;
+}
+.wa-fab svg{width:26px;height:26px;fill:#fff;}
+.wa-fab:hover{transform:scale(1.08);}
+
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:110px 20px 70px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:0;
+  background-image:var(--overlay);
+  animation:driftMesh 18s ease-in-out infinite alternate;
+}
+@keyframes driftMesh{
+  from{background-position:0% 0%, 0% 0%;}
+  to{background-position:8% 10%, -8% -10%;}
+}
+.hero > *{position:relative;z-index:1;}
+
+.terminal{
+  width:100%;max-width:640px;text-align:start;
+  background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:var(--radius);box-shadow:var(--card-shadow);
+  overflow:hidden;margin-bottom:44px;
+}
+.terminal-bar{display:flex;gap:6px;padding:10px 14px;background:rgba(128,128,128,0.08);}
+.terminal-dot{width:10px;height:10px;border-radius:50%;}
+.terminal-dot.red{background:#ff5f56;}
+.terminal-dot.yellow{background:#ffbd2e;}
+.terminal-dot.green{background:#27c93f;}
+.terminal-body{
+  padding:22px 20px;min-height:170px;
+  font-family:var(--font-mono);font-size:13.5px;line-height:2;
+  direction:ltr;text-align:left;color:var(--text-muted);
+}
+.terminal-body .prompt{color:var(--accent);margin-inline-end:8px;}
+.terminal-body .out{color:var(--text);}
+.terminal-cursor{display:inline-block;width:7px;height:15px;background:var(--accent);vertical-align:middle;animation:blink .9s steps(1) infinite;}
+
+.hero-name-ar{
+  font-family:var(--font-ar);font-weight:900;
+  font-size:clamp(2.4rem,7vw,4.6rem);margin:0 0 4px;line-height:1.1;
+  background:linear-gradient(90deg,var(--primary),var(--accent),var(--primary));
+  background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:gradientShift 5s linear infinite;
+  opacity:0;transform:translateY(12px);transition:opacity .7s ease, transform .7s ease;
+}
+.hero-name-en{
+  font-family:var(--font-display);font-weight:600;letter-spacing:1px;
+  font-size:clamp(1.1rem,3vw,1.6rem);color:var(--text-muted);margin:0 0 22px;
+  opacity:0;transform:translateY(12px);transition:opacity .7s ease .1s, transform .7s ease .1s;
+}
+.hero-name-ar.show,.hero-name-en.show{opacity:1;transform:none;}
+@keyframes gradientShift{to{background-position:200% center;}}
+
+.hero-subtitle-ar{font-size:1.15rem;font-weight:700;margin-bottom:2px;}
+.hero-subtitle-en{font-size:0.95rem;color:var(--text-muted);margin-bottom:18px;}
+.hero-intro{max-width:640px;margin:0 auto 8px;color:var(--text-muted);line-height:1.8;font-size:0.98rem;}
+.hero-intro .en{display:block;margin-top:6px;font-size:0.9rem;}
+.hero-motto{
+  max-width:600px;margin:22px auto;font-style:italic;color:var(--accent);
+  font-size:1.02rem;line-height:1.8;
+}
+.hero-motto .en{display:block;margin-top:6px;font-size:0.88rem;opacity:0.85;}
+
+.hero-ctas{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:8px;}
+.btn{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:14px 30px;border-radius:999px;font-weight:700;font-size:0.95rem;
+  cursor:pointer;border:none;font-family:var(--font-ar);
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(0,0,0,0.18);}
+.btn-primary{background:var(--primary);color:var(--primary-text);}
+.btn-outline{background:transparent;border:1.5px solid var(--primary);color:var(--text);}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,0.55);transform:scale(0);animation:rippleAnim .6s ease-out;pointer-events:none;}
+@keyframes rippleAnim{to{transform:scale(4.5);opacity:0;}}
+
+.stats{display:flex;gap:52px;flex-wrap:wrap;justify-content:center;margin-top:56px;}
+.stat{text-align:center;}
+.stat-num{font-family:var(--font-mono);font-size:2.1rem;font-weight:700;color:var(--primary);}
+.stat-label-ar{font-size:0.82rem;color:var(--text-muted);margin-top:2px;}
+.stat-label-en{font-size:0.7rem;color:var(--text-muted);opacity:0.75;}
+
+.section{padding:100px 22px;max-width:1180px;margin:0 auto;}
+.section-head{text-align:center;margin-bottom:52px;}
+.section-title-ar{font-family:var(--font-ar);font-weight:800;font-size:2.1rem;margin:0 0 4px;}
+.section-title-en{
+  font-family:var(--font-display);color:var(--text-muted);
+  font-size:0.82rem;letter-spacing:3px;text-transform:uppercase;
+}
+.section-note{color:var(--text-muted);font-size:0.92rem;margin-top:10px;max-width:520px;margin-inline:auto;}
+.section-note .en{display:block;font-size:0.82rem;margin-top:4px;}
+
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;}
+.service-card{
+  position:relative;background:var(--card-bg);border:1px solid var(--card-border);
+  border-radius:var(--radius);padding:22px;box-shadow:var(--card-shadow);
+  transition:transform var(--speed) ease, box-shadow var(--speed) ease, border-color var(--speed) ease;
+}
+.service-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;border-radius:var(--radius) var(--radius) 0 0;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  transform:scaleX(0);transform-origin:left;transition:transform var(--speed) ease;
+}
+.service-card:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(0,0,0,0.14);border-color:var(--accent);}
+.service-card:hover::before{transform:scaleX(1);}
+.service-icon{font-size:1.7rem;margin-bottom:10px;}
+.service-name-ar{font-family:var(--font-ar);font-weight:700;font-size:1.1rem;margin-bottom:2px;}
+.service-name-en{font-size:0.82rem;color:var(--text-muted);margin-bottom:12px;}
+.service-row{font-size:0.86rem;line-height:1.6;margin-bottom:6px;color:var(--text-muted);}
+.service-row b{color:var(--text);font-weight:700;}
+.service-row .en{display:block;font-size:0.78rem;opacity:0.85;}
+
+.pricing-controls{display:flex;justify-content:center;margin-bottom:26px;}
+#priceSearch{
+  width:100%;max-width:360px;padding:12px 20px;border-radius:999px;
+  border:1px solid var(--card-border);background:var(--card-bg);color:var(--text);
+  font-family:var(--font-ar);font-size:0.9rem;
+}
+.table-wrap{overflow-x:auto;border:1px solid var(--card-border);border-radius:var(--radius);margin-bottom:20px;}
+table{width:100%;border-collapse:collapse;background:var(--card-bg);min-width:600px;}
+th,td{padding:14px 16px;border-bottom:1px solid var(--card-border);text-align:start;}
+th{
+  font-family:var(--font-display);font-size:0.72rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:var(--text-muted);white-space:nowrap;
+}
+th.sortable{cursor:pointer;user-select:none;}
+th.sortable:hover{color:var(--primary);}
+.sort-arrow{margin-inline-start:4px;opacity:0.5;font-size:0.7em;}
+td .name-ar{font-family:var(--font-ar);font-weight:600;}
+td .name-en{display:block;font-size:0.76rem;color:var(--text-muted);}
+td.price{font-family:var(--font-mono);direction:ltr;text-align:center;white-space:nowrap;}
+tbody tr{transition:background-color var(--speed) ease;}
+tbody tr:hover{background:rgba(128,128,128,0.06);}
+.tag{
+  display:inline-block;font-size:0.62rem;font-family:var(--font-ar);font-weight:700;
+  padding:2px 9px;border-radius:999px;background:var(--accent);color:var(--bg);
+  margin-inline-start:6px;vertical-align:middle;
+}
+.table-empty{text-align:center;padding:28px;color:var(--text-muted);font-size:0.9rem;}
+
+.packages-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:36px;}
+.package-card{
+  background:var(--card-bg);border:2px solid var(--primary);border-radius:var(--radius);
+  padding:26px;text-align:center;
+}
+.package-name-ar{font-family:var(--font-ar);font-weight:800;font-size:1.15rem;margin-bottom:2px;}
+.package-name-en{font-size:0.8rem;color:var(--text-muted);margin-bottom:10px;}
+.package-desc{font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;line-height:1.6;}
+.package-desc .en{display:block;font-size:0.78rem;margin-top:4px;}
+.package-price{font-family:var(--font-mono);font-size:1.3rem;font-weight:700;color:var(--primary);direction:ltr;}
+
+.footer{padding:64px 22px 44px;text-align:center;border-top:1px solid var(--card-border);}
+.brand-mark{
+  font-family:var(--font-mono);font-size:1.5rem;letter-spacing:3px;
+  background:linear-gradient(90deg,var(--primary),var(--accent));
+  -webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:6px;
+}
+.powered{font-size:0.7rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:22px;}
+.footer-contact{font-family:var(--font-mono);direction:ltr;font-size:0.95rem;margin-bottom:6px;}
+.footer-contact a:hover{color:var(--accent);}
+.footer-copy{font-size:0.78rem;color:var(--text-muted);margin-top:18px;}
+
+@media (max-width:640px){
+  .section{padding:66px 16px;}
+  .stats{gap:28px;}
+  .hero{padding:96px 16px 56px;}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:0.001ms !important;animation-iteration-count:1 !important;transition-duration:0.001ms !important;}
+  html{scroll-behavior:auto;}
+  .hero::before{animation:none;}
+}
+</style>
+</head>
+<body>
+
+<div id="loader"><div class="loader-mark">JAFER MORHEJ</div></div>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode" type="button">🌙</button>
+
+<a class="wa-fab" href="https://wa.me/963956072151" target="_blank" rel="noopener" aria-label="Contact via WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.03 2 11c0 2.25 1.02 4.3 2.7 5.87L4 22l5.5-1.45C10.3 20.85 11.14 21 12 21c5.52 0 10-4.03 10-9S17.52 2 12 2z"/></svg>
+</a>
+
+<header class="hero">
+  <div class="terminal">
+    <div class="terminal-bar">
+      <span class="terminal-dot red"></span>
+      <span class="terminal-dot yellow"></span>
+      <span class="terminal-dot green"></span>
+    </div>
+    <div class="terminal-body" id="terminalBody"></div>
+  </div>
+
+  <h1 class="hero-name-ar" id="heroNameAr">جعفر مرهج</h1>
+  <div class="hero-name-en en" id="heroNameEn">Jafer Morhej</div>
+
+  <div class="hero-subtitle-ar">خبير أمن سيبراني ومطوّر برمجيات</div>
+  <div class="hero-subtitle-en en" lang="en">Cybersecurity Specialist &amp; Software Developer</div>
+
+  <p class="hero-intro">
+    بخبرة تمتد لأكثر من 9 سنوات في الأمن السيبراني واختبار الاختراق وتطوير الويب، أساعد الشركات على بناء حضور رقمي قوي وآمن يعتمد عليه عملاؤها وشركاؤها.
+    <span class="en" lang="en">With 9+ years of experience in cybersecurity, penetration testing, and web development, I help businesses build a strong, secure digital presence their clients and partners can rely on.</span>
+  </p>
+
+  <p class="hero-motto">
+    "نحن لا نبني مواقع إلكترونية فقط، بل نبني حضورك الرقمي بأمان."
+    <span class="en" lang="en">"We don't just build websites — we build your digital presence securely."</span>
+  </p>
+
+  <div class="hero-ctas">
+    <a class="btn btn-primary" href="https://wa.me/963956072151" target="_blank" rel="noopener">
+      <span>تواصل عبر واتساب</span><span class="en" lang="en">Contact via WhatsApp</span>
+    </a>
+    <a class="btn btn-outline" href="tel:+963956072151">
+      <span>اتصل الآن</span><span class="en" lang="en">Call Now</span>
+    </a>
+  </div>
+
+  <div class="stats reveal" id="statsRow">
+    <div class="stat">
+      <div class="stat-num" data-target="9" data-suffix="+">0</div>
+      <div class="stat-label-ar">سنوات خبرة</div>
+      <div class="stat-label-en en">Years Experience</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="33" data-suffix="">0</div>
+      <div class="stat-label-ar">خدمة تقنية</div>
+      <div class="stat-label-en en">Services Offered</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" data-target="5" data-suffix="+">0</div>
+      <div class="stat-label-ar">أدوات وتقنيات أساسية</div>
+      <div class="stat-label-en en">Core Tools</div>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="services">
+  <div class="section-head reveal">
+    <h2 class="section-title-ar">الخدمات</h2>
+    <div class="section-title-en">Services</div>
+    <p class="section-note">33 خدمة تقنية تغطي التطوير والأمن السيبراني بشكل كامل
+      <span class="en" lang="en">33 technical services covering development and cybersecurity end-to-end</span>
+    </p>
+  </div>
+  <div class="services-grid" id="servicesGrid"></div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="section-head reveal">
+    <h2 class="section-title-ar">الأسعار</h2>
+    <div class="section-title-en">Pricing</div>
+    <p class="section-note">نطاقات تقديرية قابلة للتفاوض حسب حجم المشروع ومتطلباته
+      <span class="en" lang="en">Estimated ranges, negotiable based on project size and requirements</span>
+    </p>
+  </div>
+
+  <div class="pricing-controls reveal">
+    <input type="text" id="priceSearch" placeholder="ابحث عن خدمة... / Search a service...">
+  </div>
+
+  <div class="table-wrap reveal">
+    <table>
+      <thead>
+        <tr>
+          <th>الخدمة <span class="en" style="font-size:0.9em;opacity:0.7;">Service</span></th>
+          <th class="sortable" data-key="min">الحد الأدنى <span class="en" style="font-size:0.9em;opacity:0.7;">Min</span><span class="sort-arrow"></span></th>
+          <th class="sortable" data-key="avg">المتوسط <span class="en" style="font-size:0.9em;opacity:0.7;">Avg</span><span class="sort-arrow"></span></th>
+          <th class="sortable" data-key="max">الحد الأقصى <span class="en" style="font-size:0.9em;opacity:0.7;">Max</span><span class="sort-arrow"></span></th>
+        </tr>
+      </thead>
+      <tbody id="pricingBody"></tbody>
+    </table>
+  </div>
+
+  <div class="packages-grid" id="packagesGrid"></div>
+</section>
+
+<footer class="footer">
+  <div class="brand-mark">█Ťђẽ•1•ҚĨŊĜ█</div>
+  <div class="powered">Powered by</div>
+  <div class="footer-contact">
+    <a href="tel:+963956072151">+963 956 072 151</a>
+  </div>
+  <a class="btn btn-outline" href="https://wa.me/963956072151" target="_blank" rel="noopener" style="margin-top:12px;">
+    <span>واتساب</span><span class="en" lang="en">WhatsApp</span>
+  </a>
+  <div class="footer-copy">© 2026 Jafer Morhej — جميع الحقوق محفوظة <span class="en" lang="en">All rights reserved</span></div>
+</footer>
+
+<script>
+const SERVICES = [
+  {icon:"🌐", ar:"موقع إلكتروني احترافي", en:"Professional Website", exAr:"مطاعم، عيادات، مكاتب", exEn:"Restaurants, clinics, offices", benAr:"حضور رقمي احترافي يبني الثقة مع العملاء", benEn:"A professional digital presence that builds client trust"},
+  {icon:"🛒", ar:"متجر إلكتروني", en:"E-commerce Store", exAr:"محلات، مصانع صغيرة", exEn:"Shops, small factories", benAr:"بيع المنتجات على مدار الساعة وتوسيع قاعدة العملاء", benEn:"Sell around the clock and grow your customer base"},
+  {icon:"🍽️", ar:"نظام حجز ومنيو للمطاعم", en:"Restaurant Booking + Menu", exAr:"مطاعم، مقاهي", exEn:"Restaurants, cafes", benAr:"تسهيل الطلب والحجز وتحسين تجربة الزبون", benEn:"Easier ordering and booking, better customer experience"},
+  {icon:"📅", ar:"نظام حجز مواعيد", en:"Appointment Booking", exAr:"عيادات، صالونات", exEn:"Clinics, salons", benAr:"تنظيم المواعيد وتقليل الوقت الضائع", benEn:"Organized scheduling with less wasted time"},
+  {icon:"🏠", ar:"دليل عقارات / سيارات", en:"Real Estate / Cars Directory", exAr:"مكاتب عقارية، معارض سيارات", exEn:"Real estate offices, car showrooms", benAr:"عرض احترافي للعروض مع بحث وفلترة سهلة", benEn:"Professional listings with easy search and filtering"},
+  {icon:"🚀", ar:"صفحة هبوط تسويقية", en:"Landing Page", exAr:"الحملات الإعلانية", exEn:"Ad campaigns", benAr:"زيادة نسبة تحويل الزوار إلى عملاء", benEn:"Higher visitor-to-customer conversion rate"},
+  {icon:"🛠️", ar:"لوحة تحكم مخصصة", en:"Custom Admin Panel", exAr:"أصحاب أعمال يريدون التحكم الكامل", exEn:"Business owners who want full control", benAr:"إدارة كاملة للمحتوى والبيانات دون الحاجة لمبرمج", benEn:"Full content and data control, no developer needed"},
+  {icon:"🛡️", ar:"اختبار اختراق (Pentest)", en:"Penetration Testing", exAr:"بنوك، شركات", exEn:"Banks, companies", benAr:"كشف الثغرات قبل استغلالها من المهاجمين", benEn:"Finds vulnerabilities before attackers can exploit them"},
+  {icon:"🔍", ar:"فحص الثغرات الأمنية", en:"Vulnerability Scanning", exAr:"أي موقع أو تطبيق", exEn:"Any website or app", benAr:"تقرير شامل بنقاط الضعف الأمنية", benEn:"A full report of security weak points"},
+  {icon:"🖥️", ar:"مراجعة أمان الخوادم", en:"Server Security Review", exAr:"شركات، مؤسسات", exEn:"Companies, institutions", benAr:"تحصين البنية التحتية من الاختراقات", benEn:"Hardens infrastructure against intrusion"},
+  {icon:"🔒", ar:"شهادة SSL وحماية", en:"SSL Certificate + Protection", exAr:"جميع المواقع", exEn:"All websites", benAr:"تشفير البيانات وبناء الثقة مع الزوار", benEn:"Encrypted data and visitor trust"},
+  {icon:"🧩", ar:"حماية مواقع ووردبريس", en:"WordPress Protection", exAr:"أصحاب مواقع ووردبريس", exEn:"WordPress site owners", benAr:"حماية من الثغرات الشائعة والاختراقات الآلية", benEn:"Protection from common exploits and bot attacks"},
+  {icon:"📋", ar:"تدقيق أمني شامل", en:"Full Security Audit", exAr:"شركات متوسطة وكبيرة", exEn:"Medium to large companies", benAr:"تقييم كامل للوضع الأمني مع خطة معالجة", benEn:"Full security assessment with a remediation plan"},
+  {icon:"💬", ar:"استشارات أمن سيبراني", en:"Security Consultation", exAr:"شركات ناشئة، مؤسسات", exEn:"Startups, institutions", benAr:"توجيه استراتيجي لبناء حماية فعالة", benEn:"Strategic guidance for effective protection"},
+  {icon:"🧾", ar:"نظام نقاط بيع (POS)", en:"POS System", exAr:"مطاعم، محلات، صيدليات", exEn:"Restaurants, shops, pharmacies", benAr:"إدارة المبيعات والمخزون بدقة وسرعة", benEn:"Fast, accurate sales and inventory management"},
+  {icon:"🤝", ar:"نظام إدارة علاقات العملاء (CRM)", en:"CRM System", exAr:"شركات، مكاتب، عيادات", exEn:"Companies, offices, clinics", benAr:"متابعة العملاء وتحسين خدمتهم", benEn:"Track customers and improve service"},
+  {icon:"🏢", ar:"نظام تخطيط موارد المؤسسات (ERP)", en:"ERP System", exAr:"شركات متوسطة وكبيرة", exEn:"Medium to large companies", benAr:"ربط جميع أقسام الشركة في نظام واحد", benEn:"Connects every department in one system"},
+  {icon:"💳", ar:"بوابة دفع إلكتروني", en:"Payment Gateway", exAr:"متاجر، مواقع حجز", exEn:"Stores, booking sites", benAr:"قبول الدفع الإلكتروني بأمان", benEn:"Accept online payments securely"},
+  {icon:"📱", ar:"ربط واتساب API", en:"WhatsApp API Integration", exAr:"جميع الأعمال", exEn:"All businesses", benAr:"أتمتة التواصل مع العملاء عبر واتساب", benEn:"Automate customer communication via WhatsApp"},
+  {icon:"🔗", ar:"تكامل أنظمة / API مخصص", en:"Custom API / System Integration", exAr:"شركات لديها أنظمة متعددة", exEn:"Companies with multiple systems", benAr:"ربط الأنظمة ببعضها لتدفق بيانات سلس", benEn:"Connects systems together for seamless data flow"},
+  {icon:"📈", ar:"تحسين محركات البحث (SEO)", en:"SEO", exAr:"جميع المواقع", exEn:"All websites", benAr:"ظهور أفضل في نتائج البحث وزيادة الزوار", benEn:"Better search ranking and more visitors"},
+  {icon:"📊", ar:"إعداد تحليلات جوجل", en:"Google Analytics Setup", exAr:"جميع المواقع", exEn:"All websites", benAr:"فهم سلوك الزوار واتخاذ قرارات مبنية على بيانات", benEn:"Understand visitor behavior with data-driven decisions"},
+  {icon:"⚡", ar:"تحسين سرعة الموقع", en:"Website Speed Optimization", exAr:"المواقع البطيئة", exEn:"Slow websites", benAr:"تجربة مستخدم أفضل وترتيب أعلى في البحث", benEn:"Better user experience and higher search ranking"},
+  {icon:"📣", ar:"إدارة إعلانات جوجل", en:"Google Ads Management", exAr:"شركات تبحث عن عملاء", exEn:"Companies seeking clients", benAr:"استقطاب عملاء مستهدفين بفعالية", benEn:"Effectively attract targeted customers"},
+  {icon:"☁️", ar:"استضافة آمنة", en:"Secure Web Hosting", exAr:"جميع العملاء", exEn:"All clients", benAr:"أداء مستقر وحماية مستمرة للموقع", benEn:"Stable performance and ongoing protection"},
+  {icon:"💾", ar:"نسخ احتياطي يومي", en:"Daily Backup", exAr:"جميع المواقع", exEn:"All websites", benAr:"حماية البيانات من الفقدان أو الاختراق", benEn:"Protects data from loss or breach"},
+  {icon:"🔧", ar:"صيانة شهرية", en:"Monthly Maintenance", exAr:"العملاء الحاليين", exEn:"Existing clients", benAr:"تحديثات مستمرة وأداء موثوق", benEn:"Ongoing updates and reliable performance"},
+  {icon:"🚚", ar:"نقل المواقع", en:"Website Migration", exAr:"أي موقع", exEn:"Any website", benAr:"انتقال آمن دون فقدان بيانات أو توقف", benEn:"Safe transfer with no data loss or downtime"},
+  {icon:"🎧", ar:"دعم فني", en:"Technical Support", exAr:"الشركات الكبيرة", exEn:"Large companies", benAr:"حل المشاكل بسرعة والحفاظ على استمرارية العمل", benEn:"Fast fixes that keep the business running"},
+  {icon:"💡", ar:"استشارات التحول الرقمي", en:"Digital Transformation Consultation", exAr:"أصحاب الأعمال الجدد", exEn:"New business owners", benAr:"خارطة طريق واضحة للانتقال الرقمي", benEn:"A clear roadmap for going digital"},
+  {icon:"🎓", ar:"تدريب على الأمن السيبراني", en:"Cybersecurity Training", exAr:"موظفو الشركات", exEn:"Company employees", benAr:"رفع وعي الفريق وتقليل المخاطر البشرية", benEn:"Raises team awareness and reduces human-error risk"},
+  {icon:"📘", ar:"تدريب إدارة الموقع", en:"Website Management Training", exAr:"العملاء بعد التسليم", exEn:"Clients after delivery", benAr:"استقلالية العميل في إدارة موقعه", benEn:"Lets the client manage their site independently"},
+  {icon:"📐", ar:"دراسة جدوى تقنية", en:"Technical Feasibility Study", exAr:"مستثمرون، شركات ناشئة", exEn:"Investors, startups", benAr:"قرار استثماري مبني على تقييم تقني دقيق", benEn:"An investment decision backed by precise technical assessment"}
+];
+
+const PRICING = [
+  {ar:"موقع إلكتروني احترافي", en:"Professional Website", min:300, avg:800, max:2500, unit:"", maxPlus:false},
+  {ar:"متجر إلكتروني", en:"E-commerce Store", min:600, avg:2000, max:8000, unit:"", maxPlus:false},
+  {ar:"حجز مطاعم", en:"Restaurant Booking", min:400, avg:1200, max:3500, unit:"", maxPlus:false},
+  {ar:"حجز مواعيد", en:"Appointment Booking", min:400, avg:1000, max:3000, unit:"", maxPlus:false},
+  {ar:"موقع عقارات / سيارات", en:"Real Estate/Cars Site", min:800, avg:2500, max:7000, unit:"", maxPlus:false},
+  {ar:"صفحة هبوط", en:"Landing Page", min:150, avg:400, max:1000, unit:"", maxPlus:false},
+  {ar:"لوحة تحكم", en:"Admin Panel", min:500, avg:1500, max:5000, unit:"", maxPlus:false},
+  {ar:"اختبار اختراق", en:"Penetration Test", min:500, avg:2500, max:15000, unit:"", maxPlus:true},
+  {ar:"فحص ثغرات", en:"Vulnerability Scan", min:300, avg:1000, max:5000, unit:"", maxPlus:false},
+  {ar:"مراجعة أمان الخوادم", en:"Server Security Review", min:400, avg:1500, max:8000, unit:"", maxPlus:false},
+  {ar:"SSL وحماية", en:"SSL + Security", min:50, avg:150, max:500, unit:"", maxPlus:false},
+  {ar:"حماية ووردبريس", en:"WordPress Protection", min:200, avg:600, max:2000, unit:"", maxPlus:false},
+  {ar:"تدقيق أمني", en:"Security Audit", min:1000, avg:4000, max:20000, unit:"", maxPlus:true},
+  {ar:"استشارة أمنية", en:"Security Consultation", min:100, avg:250, max:800, unit:"hr", maxPlus:false},
+  {ar:"نظام نقاط بيع", en:"POS System", min:1000, avg:3000, max:10000, unit:"", maxPlus:false},
+  {ar:"نظام CRM", en:"CRM System", min:1500, avg:5000, max:20000, unit:"", maxPlus:true},
+  {ar:"نظام ERP", en:"ERP System", min:5000, avg:15000, max:80000, unit:"", maxPlus:true},
+  {ar:"بوابة دفع", en:"Payment Gateway", min:300, avg:800, max:2500, unit:"", maxPlus:false},
+  {ar:"نظام حجز عام", en:"Booking System", min:600, avg:2000, max:6000, unit:"", maxPlus:false},
+  {ar:"ربط واتساب API", en:"WhatsApp API", min:200, avg:600, max:1500, unit:"", maxPlus:false},
+  {ar:"API مخصص", en:"Custom API", min:500, avg:2000, max:8000, unit:"", maxPlus:false},
+  {ar:"تحسين محركات البحث", en:"SEO", min:200, avg:800, max:3000, unit:"mo", maxPlus:false},
+  {ar:"إعداد تحليلات جوجل", en:"Analytics Setup", min:100, avg:300, max:800, unit:"", maxPlus:false},
+  {ar:"تحسين السرعة", en:"Speed Optimization", min:200, avg:600, max:2000, unit:"", maxPlus:false},
+  {ar:"إعلانات جوجل", en:"Google Ads", min:300, avg:800, max:3000, unit:"mo", maxPlus:false},
+  {ar:"استضافة", en:"Web Hosting", min:10, avg:50, max:300, unit:"mo", maxPlus:false},
+  {ar:"نسخ احتياطي يومي", en:"Daily Backup", min:30, avg:100, max:400, unit:"", maxPlus:false},
+  {ar:"صيانة شهرية", en:"Monthly Maintenance", min:100, avg:400, max:1500, unit:"mo", maxPlus:false},
+  {ar:"نقل الموقع", en:"Site Migration", min:100, avg:300, max:1000, unit:"", maxPlus:false},
+  {ar:"دعم فني", en:"Technical Support", min:150, avg:500, max:2000, unit:"mo", maxPlus:false},
+  {ar:"استشارة رقمية", en:"Digital Consultation", min:100, avg:300, max:1000, unit:"hr", maxPlus:false},
+  {ar:"تدريب أمني", en:"Security Training", min:500, avg:2000, max:10000, unit:"", maxPlus:false},
+  {ar:"تدريب إدارة الموقع", en:"Site Management Training", min:200, avg:800, max:3000, unit:"", maxPlus:false},
+  {ar:"دراسة جدوى تقنية", en:"Feasibility Study", min:500, avg:2000, max:8000, unit:"", maxPlus:false}
+];
+
+const PACKAGES = [
+  {ar:"الباقة الذكية للمطاعم", en:"Restaurant Smart Package", descAr:"موقع، حجز، ومنيو رقمي في باقة متكاملة", descEn:"Website, booking, and digital menu in one bundle", min:800, max:2500},
+  {ar:"باقة المتجر الإلكتروني", en:"E-commerce Package", descAr:"متجر متكامل مع بوابة دفع وإدارة مخزون", descEn:"Full store with payment gateway and inventory", min:1500, max:5000},
+  {ar:"باقة الشركة المحمية", en:"Protected Company Package", descAr:"موقع الشركة مع فحص أمني وحماية مستمرة", descEn:"Company website with security audit and ongoing protection", min:2000, max:7000}
+];
+
+const fmt = (n, plus) => "$" + n.toLocaleString("en-US") + (plus ? "+" : "");
+const unitTag = (u) => u === "hr" ? '<span class="tag">بالساعة</span>' : u === "mo" ? '<span class="tag">شهريًا</span>' : "";
+
+function renderServices(){
+  const grid = document.getElementById("servicesGrid");
+  grid.innerHTML = SERVICES.map(s => `
+    <div class="service-card reveal">
+      <div class="service-icon">${s.icon}</div>
+      <div class="service-name-ar">${s.ar}</div>
+      <div class="service-name-en en">${s.en}</div>
+      <div class="service-row"><b>مثال:</b> ${s.exAr}<span class="en">Example: ${s.exEn}</span></div>
+      <div class="service-row">${s.benAr}<span class="en">${s.benEn}</span></div>
+    </div>`).join("");
+  document.querySelectorAll("#servicesGrid .service-card").forEach(el => revealObserver.observe(el));
+}
+
+let sortState = {key:null, dir:1};
+let searchTerm = "";
+
+function getFilteredSortedPricing(){
+  let list = PRICING.filter(p => (p.ar + " " + p.en).toLowerCase().includes(searchTerm.toLowerCase()));
+  if(sortState.key){
+    list = [...list].sort((a,b) => (a[sortState.key] - b[sortState.key]) * sortState.dir);
+  }
+  return list;
+}
+
+function renderPricing(){
+  const body = document.getElementById("pricingBody");
+  const list = getFilteredSortedPricing();
+  if(list.length === 0){
+    body.innerHTML = `<tr><td colspan="4" class="table-empty">لا توجد نتائج <span class="en">No results found</span></td></tr>`;
+    return;
+  }
+  body.innerHTML = list.map(p => `
+    <tr>
+      <td><span class="name-ar">${p.ar}</span>${unitTag(p.unit)}<span class="name-en en">${p.en}</span></td>
+      <td class="price">${fmt(p.min,false)}</td>
+      <td class="price">${fmt(p.avg,false)}</td>
+      <td class="price">${fmt(p.max,p.maxPlus)}</td>
+    </tr>`).join("");
+}
+
+document.querySelectorAll("th.sortable").forEach(th => {
+  th.addEventListener("click", () => {
+    const key = th.dataset.key;
+    sortState = sortState.key === key ? {key, dir:-sortState.dir} : {key, dir:1};
+    document.querySelectorAll(".sort-arrow").forEach(a => a.textContent = "");
+    th.querySelector(".sort-arrow").textContent = sortState.dir === 1 ? "▲" : "▼";
+    renderPricing();
+  });
+});
+
+document.getElementById("priceSearch").addEventListener("input", (e) => {
+  searchTerm = e.target.value;
+  renderPricing();
+});
+
+function renderPackages(){
+  const grid = document.getElementById("packagesGrid");
+  grid.innerHTML = PACKAGES.map(p => `
+    <div class="package-card reveal">
+      <div class="package-name-ar">${p.ar}</div>
+      <div class="package-name-en en">${p.en}</div>
+      <div class="package-desc">${p.descAr}<span class="en">${p.descEn}</span></div>
+      <div class="package-price">${fmt(p.min,false)} – ${fmt(p.max,false)}</div>
+    </div>`).join("");
+  document.querySelectorAll("#packagesGrid .package-card").forEach(el => revealObserver.observe(el));
+}
+
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting){
+      entry.target.classList.add("visible");
+      if(entry.target.id === "statsRow") animateCounters();
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.15});
+
+function animateCounters(){
+  document.querySelectorAll(".stat-num").forEach(el => {
+    const target = parseInt(el.dataset.target, 10);
+    const suffix = el.dataset.suffix || "";
+    const duration = 1200;
+    const start = performance.now();
+    function tick(now){
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(eased * target) + suffix;
+      if(progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  });
+}
+
+document.querySelectorAll(".btn").forEach(btn => {
+  btn.addEventListener("click", (e) => {
+    const rect = btn.getBoundingClientRect();
+    const span = document.createElement("span");
+    span.className = "ripple";
+    const size = Math.max(rect.width, rect.height);
+    span.style.width = span.style.height = size + "px";
+    span.style.left = (e.clientX - rect.left - size / 2) + "px";
+    span.style.top = (e.clientY - rect.top - size / 2) + "px";
+    btn.appendChild(span);
+    setTimeout(() => span.remove(), 650);
+  });
+});
+
+const root = document.documentElement;
+const toggleBtn = document.getElementById("themeToggle");
+const savedTheme = localStorage.getItem("theme");
+const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+let currentTheme = savedTheme || (systemDark ? "dark" : "light");
+root.setAttribute("data-theme", currentTheme);
+toggleBtn.textContent = currentTheme === "dark" ? "☀️" : "🌙";
+
+toggleBtn.addEventListener("click", () => {
+  currentTheme = currentTheme === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", currentTheme);
+  localStorage.setItem("theme", currentTheme);
+  toggleBtn.textContent = currentTheme === "dark" ? "☀️" : "🌙";
+});
+
+const TERMINAL_LINES = [
+  {prompt:"root@kali:~$", text:"whoami"},
+  {prompt:">", text:"Jafer Morhej — جعفر مرهج"},
+  {prompt:"root@kali:~$", text:"cat experience.log"},
+  {prompt:">", text:"9+ years — Pentest • Web Dev • Kali Linux"},
+  {prompt:"root@kali:~$", text:"status --check"},
+  {prompt:">", text:"systems secured. ready to build."}
+];
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function typeTerminal(){
+  const body = document.getElementById("terminalBody");
+  if(reduceMotion){
+    body.innerHTML = TERMINAL_LINES.map(l => `<div><span class="prompt">${l.prompt}</span><span class="out">${l.text}</span></div>`).join("");
+    revealHeroName();
+    return;
+  }
+  let lineIndex = 0;
+  function typeLine(){
+    if(lineIndex >= TERMINAL_LINES.length){
+      revealHeroName();
+      return;
+    }
+    const line = TERMINAL_LINES[lineIndex];
+    const row = document.createElement("div");
+    const promptSpan = document.createElement("span");
+    promptSpan.className = "prompt";
+    promptSpan.textContent = line.prompt + " ";
+    const outSpan = document.createElement("span");
+    outSpan.className = "out";
+    row.appendChild(promptSpan);
+    row.appendChild(outSpan);
+    body.appendChild(row);
+
+    let charIndex = 0;
+    const speed = 28;
+    (function typeChar(){
+      if(charIndex < line.text.length){
+        outSpan.textContent += line.text.charAt(charIndex);
+        charIndex++;
+        setTimeout(typeChar, speed);
+      } else {
+        lineIndex++;
+        setTimeout(typeLine, 260);
+      }
+    })();
+  }
+  typeLine();
+}
+
+function revealHeroName(){
+  document.getElementById("heroNameAr").classList.add("show");
+  document.getElementById("heroNameEn").classList.add("show");
+}
+
+renderServices();
+renderPricing();
+renderPackages();
+revealObserver.observe(document.getElementById("statsRow"));
+document.querySelectorAll(".section-head, .pricing-controls, .table-wrap").forEach(el => revealObserver.observe(el));
+
+window.addEventListener("load", () => {
+  const minDelay = reduceMotion ? 0 : 1100;
+  setTimeout(() => {
+    document.getElementById("loader").classList.add("hide");
+    typeTerminal();
+  }, minDelay);
+});
+</script>
+</body>
+</html>
